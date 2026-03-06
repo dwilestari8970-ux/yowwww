@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(120deg,#b68182,#c4d1fa,#115bc9,#395266);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+text-align:center;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+h1{
+    color:white;
+margin-top:40px;
+font-size:50px;
+text-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+/* cake */
+
+.cake{
+position:relative;
+margin:80px auto;
+width:220px;
+height:140px;
+background:#818821;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.cake:before{
+content:"";
+position:absolute;
+top:-20px;
+width:220px;
+height:25px;
+border-radius:15px;
+}
+
+.candle{
+position:absolute;
+top:-55px;
+left:105px;
+width:12px;
+height:45px;
+background:white;
+}
+
+.flame{
+position:absolute;
+top:-22px;
+left:-2px;
+width:15px;
+height:22px;
+background:orange;
+border-radius:50%;
+box-shadow:0 0 20px yellow;
+animation:flicker .2s infinite;
+}
+
+@keyframes flicker{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+/* buttons */
+
+button{
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+background:white;
+color:#4d94ff;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* card container */
+
+.card-container{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+perspective:1200px;
+display:none;
+}
+
+.card{
+width:350px;
+height:220px;
+position:relative;
+transform-style:preserve-3d;
+transition:1s;
+cursor:pointer;
+}
+
+.card.open{
+transform:rotateY(180deg);
+}
+
+.card-face{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.front{
+background:#4d8bff;
+color:white;
+}
+
+.back{
+background:white;
+color:#4d77ff;
+transform:rotateY(180deg);
+padding:20px;
+text-align:center;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:50px;
+height:65px;
+border-radius:50%;
+animation:fly linear forwards;
+}
+
+@keyframes fly{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Irgi 💢</h1>
+
+<div class="cake">
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+</div>
+
+<button onclick="blow()">Tiup Lilin</button>
+<button onclick="showCard()">Buka Kartu</button>
+
+<div class="card-container" id="cardBox">
+<div class="card" id="card" onclick="openCard()">
+
+<div class="card-face front">
+💌 tekan aku giii!!
+</div>
+
+<div class="card-face back">
+🎂 yowww happy birthday mokkkkk 911 nya dwi imoetss, omaygattttt u sudah 20 tahun. cieeeee irgi sudah besar(❁´◡`❁). i will always pray that u win in ur life, archive all ur dream jadi miliader. i wish u all the best. dannnn jangan ngerasa sendiri ada aku, if u need me i'm here!!💖
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* confetti */
+
+function createConfetti(count){
+for(let i=0;i<count;i++){
+let c=document.createElement("div")
+c.className="confetti"
+c.style.left=Math.random()*100+"vw"
+c.style.background=`hsl(${Math.random()*360},80%,60%)`
+c.style.animationDuration=(3+Math.random()*3)+"s"
+document.body.appendChild(c)
+}
+}
+
+createConfetti(120)
+
+/* balloons */
+
+function balloons(){
+for(let i=0;i<25;i++){
+let b=document.createElement("div")
+b.className="balloon"
+b.style.left=Math.random()*100+"vw"
+b.style.background=`hsl(${Math.random()*360},80%,60%)`
+b.style.animationDuration=(5+Math.random()*5)+"s"
+document.body.appendChild(b)
+}
+}
+
+/* blow candle */
+
+function blow(){
+document.getElementById("flame").style.display="none"
+createConfetti(200)
+balloons()
+}
+
+/* show card */
+
+function showCard(){
+document.getElementById("cardBox").style.display="block"
+}
+
+/* open card */
+
+function openCard(){
+document.getElementById("card").classList.toggle("open")
+}
+
+</script>
+
+</body>
+</html>
